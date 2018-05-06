@@ -4,15 +4,24 @@ produces参数指明方法可返回给客户端的内容格式，spring会去和
 
 RestController的方法上这么写
 ```Java
-@PostMapping(consumes = {MediaType.TEXT_XML_VALUE}, produces = {MediaType.TEXT_XML_VALUE})
+@PostMapping(consumes = {MediaType.TEXT_XML_VALUE}, 
+             produces = {MediaType.TEXT_XML_VALUE})
 ```
 用下面的命令测试没问题，因为Accept和上面的相符合，会返回xml
 ```bash
-curl -v -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' -X POST -H 'Content-type:text/xml' -H 'Accept:text/xml' http://localhost:8080/tvseries
+curl -v \
+  -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' \
+  -X POST -H 'Content-type:text/xml'  \
+  -H 'Accept:text/xml'  \
+  http://localhost:8080/tvseries
 ```
 如果用下面的命令，则会返回406，  Could not find acceptable representation。因为accept不和方法注解相符合
 ```bash
-curl -v -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' -X POST -H 'Content-type:text/xml' -H 'Accept:application/xml' http://localhost:8080/tvseries
+curl -v  \
+  -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' \
+  -X POST -H 'Content-type:text/xml' \
+  -H 'Accept:application/xml' \
+  http://localhost:8080/tvseries
 ```
 
 ## 设置默认的格式
