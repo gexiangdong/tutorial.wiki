@@ -15,7 +15,7 @@ curl -v \
   -H 'Accept:text/xml'  \
   http://localhost:8080/tvseries
 ```
-如果用下面的命令，则会返回406，  Could not find acceptable representation。因为accept不和方法注解相符合
+如果用下面的命令，则会返回406，  Could not find acceptable representation。因为request头accept设置的信息和方法注解produces参数设置没有相符合（applicaiton/xml和text/xml被认为是不同的）
 ```bash
 curl -v  \
   -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' \
