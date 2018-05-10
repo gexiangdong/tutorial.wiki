@@ -23,6 +23,24 @@ curl -v  \
   -H 'Accept:application/xml' \
   http://localhost:8080/tvseries
 ```
+## 多个produces参数的顺序的影响
+RestController上的RequestMapping的produces参数可以设置多个MediaType, 多个MediaType的顺序也会对结果有些影响，例如：
+```Java
+@PostMapping(consumes = {MediaType.TEXT_XML_VALUE}, 
+             produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_XML_VALUE})
+```
+```Bash
+curl -v -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' 
+    -X POST 
+    -H 'Content-type:text/xml' 
+    -H 'Accept:*/*' http://localhost:8080/tvseries
+```
+得到的是JSON格式，如果把produces参数顺序调整成
+```Java
+@PostMapping(consumes = {MediaType.TEXT_XML_VALUE}, 
+             produces = {MediaType.TEXT_XML_VALUE, MediaType.APPLICATION_JSON_VALUE})
+```
+用同样的curl命令，则得到的是XML格式。
 
 ## 设置默认的格式
 可以通过配置，修改默认的格式
