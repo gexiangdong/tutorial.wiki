@@ -30,9 +30,9 @@ RestController上的RequestMapping的produces参数可以设置多个MediaType, 
              produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.TEXT_XML_VALUE})
 ```
 ```Bash
-curl -v -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' 
-    -X POST 
-    -H 'Content-type:text/xml' 
+curl -v -d '<TvSeriesDto><id>1</id><name>West Wrold</name><originRelease>2016-10-02</originRelease></TvSeriesDto>' \
+    -X POST \
+    -H 'Content-type:text/xml' \ 
     -H 'Accept:*/*' http://localhost:8080/tvseries
 ```
 得到的是JSON格式，如果把produces参数顺序调整成
