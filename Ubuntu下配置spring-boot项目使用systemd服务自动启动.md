@@ -5,9 +5,15 @@ Description=tutorial
 After=syslog.target  
   
 [Service]  
-ExecStart=/usr/bin/java -jar -Xms256m -Xmx1G  -Dlog.level.console=warn -Dlog.level.ysb=info /web/webapps/tutorial-1.0.jar --spring.profiles.active=production 
+ExecStart=/usr/lib/jvm/java-8-oracle/bin/java -jar -Xms256m -Xmx1G -Dserver.port=8087 -Dautostart=true -Dlog.level.console=WARN /web/webapps/tutorial-1.0.0.jar --spring.profiles.active=development 
 SuccessExitStatus=143  
-  
+
+User=www-data
+Group=www-data
+UMask=0007
+RestartSec=10
+Restart=always
+
 [Install]  
 WantedBy=multi-user.target
 ```
