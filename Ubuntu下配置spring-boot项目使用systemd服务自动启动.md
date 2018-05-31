@@ -16,12 +16,13 @@ WantedBy=multi-user.target
 然后执行：
 
 ```Bash
-systemctl enable auth2-server.service
+systemctl enable tutorial.service
 systemctl daemon-reload
 ```
 之后可以使用
 ```Bash
-service auth2-server start
+service tutorial start
 ```
 启动
 
+以上内容中tutorial应该替换成自己的项目名
