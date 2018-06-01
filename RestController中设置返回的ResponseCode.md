@@ -2,18 +2,14 @@
 
 ```Java
     @PostMapping
-    public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> userInfo){
-        String userName = userInfo.get("username");
-        String password = userInfo.get("password");
-        
+    public ResponseEntity<Map<String, Object>> login(){
         HashMap<String, Object> result = new HashMap<>();
-        String token = tokenService.login(userName, password);
-        if(token == null) {
+        boolean isOk = false;
+        if( !isOk ) {
             result.put("message", "invalid username or password");
             // status(HttpStatus.BAD_REQUEST) 是设置返回的状态码
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
         }else {
-            result.put("token", token);
             return ResponseEntity.status(HttpStatus.OK).body(result);
         }
     }
