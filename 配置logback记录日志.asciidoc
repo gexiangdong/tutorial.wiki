@@ -25,8 +25,10 @@ logback是spring boot中的默认日志记录框架，spring推荐使用logback-
                     - %msg%n</pattern>
             </encoder>
         </appender>
+        <!-- 可以设置不同的package/class记录不同级别的日志 -->
         <logger name="cn.devmgr" level="TRACE" />
         <root level="WARN">
+            <!-- 使用哪些appender记录日志，下面这2行是把日志输出到主控台和文件里 -->
             <appender-ref ref="target-file" />
             <appender-ref ref="out" />
         </root>
@@ -44,7 +46,7 @@ logback是spring boot中的默认日志记录框架，spring推荐使用logback-
                 <pattern>%d{HH:mm:ss.SSS} %contextName [%thread] %-5level %logger{36} - %msg%n</pattern>
             </encoder>
         </appender>
-        <logger name="cn.devmgr" level="ALL" />
+        <logger name="cn.devmgr" level="INFO" />
         <logger name="org.springframework" level="WARN" />
         <root level="WARN">
             <appender-ref ref="logfile" />
