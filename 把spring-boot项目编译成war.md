@@ -23,7 +23,7 @@ public class Application extends SpringBootServletInitializer{
 ```
 
 ### 改依赖
-```
+```XML
 	<dependency>
 	    <groupId>org.springframework.boot</groupId>
 	    <artifactId>spring-boot-starter-data-rest</artifactId>
