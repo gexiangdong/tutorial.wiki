@@ -43,3 +43,5 @@ public class Application extends SpringBootServletInitializer{
 	    <scope>provided</scope>
 	</dependency>
 ```
+## 注意事项
+spring boot 2.0项目需要在**tomcat 8.5**以上版本环境下运行
