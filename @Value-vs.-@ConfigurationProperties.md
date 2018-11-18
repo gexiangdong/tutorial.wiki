@@ -19,6 +19,7 @@ public class XxxxService{
 ```
 ### 参数
 只有一个字符型参数value，用于标记配置文件中的key
+
 参数名称 | 类型 | 默认值 | 说明
 |:------ |:----:|:---:|:------ |
 | value | String | |从配置文件中哪一项读取值，支持Spring EL|
