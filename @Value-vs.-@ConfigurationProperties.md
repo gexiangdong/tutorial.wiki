@@ -1,11 +1,32 @@
 @Value和@ConfigurationProperties两个注解都可以从配置文件获取值并设置到属性中，用法上有区别。
 
 @Value适用一些比较简单的情形，用得比较普遍；而@ConfigurationProperties则可适用一些@Value无法处理更复杂的情形。
+```yml
+myapp:
+  simple:
+    name: ABC
+    count: 15
+    countries: CN,US,UK
+  complex:
+    list:
+      - id: k1
+        value: hello
+      - id: k2
+        value: nihao
+      - id: k3
+        value: konichiha
+    nested:
+      name: John
+      address:
+        province: jiangsu
+        city: nanjing
+```
+例如上面的配置myapp.simple下的属性都可以用@value获取到，甚至myapp.simple.countries也可以被设置到String[]类型的属性上，但是下面的myapp.complex.list设置的配置，@Value就无法把它转成一个List<Map<String, Object>>类型的属性了，而@ConfigurationProperties可以。甚至myapp.complex.nested还可以被@ConfigurationProperties付值到带有两个属性(province, city)的子类中（参照下面的@ NestedConfigurationProperty注解）
 
 ## @Value
 
 ### 可处理的类型
-只可处理String、数值等简单类型，不能处理map、数组等复杂类型
+只可处理String、数值等简单类型，和简单的数组类型，不能处理map、List等复杂类型
 
 ### 位置
 直接写在需要从配置文件读取值的成员变量上即可。
