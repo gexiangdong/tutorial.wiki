@@ -51,8 +51,16 @@ public class xxxYyy{
 | value | String | |同prefix，简写，支持Spring EL|
 
 ### 前置条件
+1、需要增加依赖
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-configuration-processor</artifactId>
+    <optional>true</optional>
+</dependency>
+```
 
-需要先开始使用配置属性的功能（不开启不出错，但不会读取配置并设置到类上）
+2、需要先开始使用配置属性的功能（不开启不出错，但不会读取配置并设置到类上）
 ```Java
 @EnableConfigurationProperties
 ```
