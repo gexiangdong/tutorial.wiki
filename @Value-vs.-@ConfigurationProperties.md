@@ -30,15 +30,29 @@ public class XxxxService{
 
 ### 用法
 @ConfigurationProperties注解需要写到类上，为该类所有有setter方法的属性从配置文件中读取并付值。
+如果类里面的某个属性是
+
 例如：
 ```Java
 @ConfigurationProperties
 public class xxxYyy{
    private String name;
+   @NestedConfigurationProperty Address address;
 
-   private void setName(String name){
+   public void setName(String name){
       this.name = name;
    }
+   
+   public void setAddress(Address address){
+      this.address = address;
+   } 
+}
+
+public class Address{
+    private String province;
+    private String city;
+   
+    //---略过setter方法
 }
 ```
 
