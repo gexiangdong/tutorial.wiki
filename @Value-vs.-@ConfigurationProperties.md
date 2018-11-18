@@ -1,14 +1,13 @@
 @Value和@ConfigurationProperties两个注解都可以从配置文件获取值并设置到属性中，用法上有区别。
+
 @Value适用一些比较简单的情形，用得比较普遍；而@ConfigurationProperties则可适用一些@Value无法处理更复杂的情形。
-
-## 可处理的类型
-@Value
-
-@
-
 
 ## @Value
 
+### 可处理的类型
+只可处理String、数值等简单类型，不能处理map、数组等复杂类型
+
+### 位置
 直接写在需要从配置文件读取值的成员变量上即可。
 例如：
 ```Java
@@ -25,7 +24,22 @@ public class XxxxService{
 | value | String | |从配置文件中哪一项读取值，支持Spring EL|
 
 ## @ConfigurationProperties
+
+### 可处理的类型
+
+### 用法
 @ConfigurationProperties注解需要写到类上，为该类所有有setter方法的属性从配置文件中读取并付值。
+例如：
+```Java
+@ConfigurationProperties
+public class xxxYyy{
+   private String name;
+
+   private void setName(String name){
+      this.name = name;
+   }
+}
+```
 
 ### 参数
 参数名称 | 类型 | 默认值 | 说明
