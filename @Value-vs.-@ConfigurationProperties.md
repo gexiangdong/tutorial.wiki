@@ -51,12 +51,12 @@ public class xxxYyy{
 | value | String | |同prefix，简写，支持Spring EL|
 
 ### 前置条件
-1、需要增加依赖
 
-2、需要先开始使用配置属性的功能（不开启不出错，但不会读取配置并设置到类上）
+需要先开始使用配置属性的功能（不开启不出错，但不会读取配置并设置到类上）
 ```Java
 @EnableConfigurationProperties
 ```
+@EnableConfigurationProperties需要写在Spring Boot的启动类或配置类上。
 
 ## 从其他配置文件中读取
 如果信息配置在了自定义的配置文件中（不是applicaiton.yml)，则可以使用@PropertySource注解来告诉spring从哪个文件读取配置信息，例如：
