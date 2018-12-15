@@ -14,6 +14,8 @@ HTTP协议在相应部分支持Content-Encoding:gzip，压缩response body，而
 服务端增加一个Filter，对request头进行检查，如果有Content-Encoding则解压缩后继续。这样不影响现有程序。
 
 > 服务端还有另外一个解决方案，在NGINX反向代理处增加一个插件（需要去找实现这种功能的插件，官方未提供）把解压缩后的request body传给应用服务器(tomcat)。
+>
+> 参照 http://www.pataliebre.net/howto-make-nginx-decompress-a-gzipped-request.html#.XBToGi276i5
 
 ## 实现
 
