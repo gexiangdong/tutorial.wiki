@@ -4,6 +4,8 @@
 
 HTTP协议在相应部分支持Content-Encoding:gzip，压缩response body，而没有压缩request body的设计，这也很合理，因为在客户端发起请求时并不知道服务器是否支持压缩。因此没法通过http自身解决，只能增加些程序。
 
+**压缩和解压都消耗CPU时间**，需要根据实际情况决定是否使用压缩方案，一般内网（微服务）调用启用压缩后有可能得不偿失。在网速较慢的情况下才会有意义。
+
 ## 方案
 考虑到通用性，仿效response的header Content-Encoding:gzip方式。 
 
@@ -166,11 +168,92 @@ public class GZIPRequestWrapper extends HttpServletRequestWrapper {
 
 ### 客户端
 
-CURL的测试命令：
+#### CURL的测试命令
+
 ```bash
 echo '{"type": "json", "length": 2222}' | gzip > body.gz
 curl -v -i http://127.0.0.1:8080/ss -H 'Content-Encoding: gzip' -H 'Content-Type:application/json' --data-binary @body.gz
 
 ```
 
+#### RestTemplate
 
+使用RestTemplate可以通过配置interceptor来统一增加压缩。实现代码如下：
+
+```Java
+package cn.devmgr.springcloud;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpRequest;
+import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.util.CollectionUtils;
+import org.springframework.web.client.RestTemplate;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.zip.GZIPOutputStream;
+
+@Configuration
+public class RestClientConfig {
+    private final static Logger logger = LoggerFactory.getLogger(RestClientConfig.class);
+
+    /**
+     * request body超过1M时，自动开启压缩模式；（需要服务端支持）
+     * 压缩和解压会增加程序处理时间，一般内网调用不压缩速度会更快；压缩只是在网络环境较差的情况下有使用意义。
+     * @return
+     */
+    @Bean
+    public RestTemplate restTemplate() {
+        RestTemplate restTemplate = new RestTemplate();
+
+        List<ClientHttpRequestInterceptor> interceptors = restTemplate.getInterceptors();
+        if (CollectionUtils.isEmpty(interceptors)) {
+            interceptors = new ArrayList<>();
+        }
+        interceptors.add(new RestTemplateCompressInterceptor());
+
+        restTemplate.setInterceptors(interceptors);
+        return restTemplate;
+    }
+
+
+    class RestTemplateCompressInterceptor implements ClientHttpRequestInterceptor {
+
+        @Override
+        public ClientHttpResponse intercept(HttpRequest request, byte[] body,
+                                            ClientHttpRequestExecution execution) throws IOException {
+            logger.trace("RestTemplateCompressInterceptor:intercept() body-length: {}", body == null ? 0 : body.length);
+            byte[] newBody = null;
+            if(body == null || body.length < 1024 * 1024){
+                // 小于1M不开启压缩模式
+                logger.trace("{}不需要压缩", body == null ? 0 : body.length);
+                newBody = body;
+            }else{
+                logger.trace("{}开启压缩模式", body.length);
+                request.getHeaders().add("Content-Encoding", "gzip");
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                GZIPOutputStream gzip;
+                try {
+                    gzip = new GZIPOutputStream(baos);
+                    gzip.write(body);
+                    gzip.close();
+                } catch (IOException e) {
+                    logger.error("压缩request body出错.", e);
+                    throw(e);
+                }
+                newBody = baos.toByteArray();
+                logger.trace("压缩后大小 {}", newBody.length);
+            }
+            ClientHttpResponse response = execution.execute(request, newBody);
+            return response;
+        }
+    }
+}
+```
