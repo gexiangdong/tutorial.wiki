@@ -28,7 +28,8 @@
         responseHeaders.setContentDispositionFormData("attachment","testExcel.xlsx");
         responseHeaders.setContentType(MediaType.APPLICATION_OCTET_STREAM);
 
-        InputStream templateIs = this.getClass().getResourceAsStream("/excel-templates/tongji.xlsx");
+        //中文文件名需要用iso8859-1编码
+        InputStream templateIs = this.getClass().getResourceAsStream(new String("/excel-templates/统计.xlsx".getBytes(), "ISO8859-1"));
         XSSFWorkbook workbook = new XSSFWorkbook(templateIs);
         XSSFSheet sheet = workbook.getSheetAt(0);
 
