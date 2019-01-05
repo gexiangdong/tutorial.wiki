@@ -20,50 +20,39 @@
 ## Controller里增加方法
 
 ```java
-    public ResponseEntity<byte[]> exportExcel(@PathVariable int id) throws Exception{
-        if(log.isTraceEnabled()) {
-            log.trace("exportExcel");
-        }
+    @ResponseBody
+    @GetMapping("/export")
+    public ResponseEntity<byte[]> exportExcel() throws Exception{
+        logger.trace("exportExcel");
         HttpHeaders responseHeaders = new HttpHeaders();
-        responseHeaders.setContentDispositionFormData("attachment","testExcel.xlsx");
+        responseHeaders.setContentDispositionFormData("attachment",new String("导出的文件名.xlsx".getBytes(), "ISO8859-1"));
         responseHeaders.setContentType(MediaType.APPLICATION_OCTET_STREAM);
 
         //中文文件名需要用iso8859-1编码
-        InputStream templateIs = this.getClass().getResourceAsStream(new String("/excel-templates/统计.xlsx".getBytes(), "ISO8859-1"));
+        InputStream templateIs = this.getClass().getResourceAsStream("/excel-templates/templet.xlsx");
         XSSFWorkbook workbook = new XSSFWorkbook(templateIs);
         XSSFSheet sheet = workbook.getSheetAt(0);
 
-        List<Map<String, Object>> data = new ArrayList<>();
-        Map<String, Object> m1 = new HashMap<>();
-        m1.put("daterange", new Date());
-        m1.put("name", "张三");
-        m1.put("num", 3);
-        data.add(m1);
-        Map<String, Object> m2 = new HashMap<>();
-        m2.put("daterange", new Date());
-        m2.put("name", "李四");
-        m2.put("num", 32);
-        data.add(m2);
+        List<SampleItem> list = getDataList();
 
         CellStyle cellStyle = workbook.createCellStyle();
         CreationHelper createHelper = workbook.getCreationHelper();
         cellStyle.setDataFormat(createHelper.createDataFormat().getFormat("yyyy/mm/dd"));
 
-        for (int i=0; i<data.size(); i++) {
-            Map<String, Object> map = data.get(i);
+        for (int i=0; i<list.size(); i++) {
+            SampleItem si = list.get(i);
 
             XSSFRow row = sheet.createRow(i + 1);
 
             Cell cell1 = row.createCell(0);
-            cell1.setCellValue((Date) map.get("date"));
+            cell1.setCellValue(si.getDate());
             cell1.setCellStyle(cellStyle);
 
-
             Cell cell2 = row.createCell(1);
-            cell2.setCellValue((String) map.get("name"));
+            cell2.setCellValue(si.getName());
 
             Cell cell3 = row.createCell(2);
-            cell3.setCellValue((Integer) map.get("num"));
+            cell3.setCellValue(si.getScore());
         }
 
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
