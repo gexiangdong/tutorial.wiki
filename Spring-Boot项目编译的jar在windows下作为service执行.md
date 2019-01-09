@@ -16,7 +16,7 @@ Windows Service Wrapper简称WinSW，可以在(https://github.com/kohsuke/winsw/
   <logmode>rotate</logmode>
 </configuration>
 ```
-文件保存为 tutorial-service.xml，然后把winsw.exe拷贝到相同目录下，并改成和xml一样的名字（扩展名仍旧是exe不变）
+文件保存为 tutorial-service.xml，然后把winsw.exe拷贝到相同目录下，并改成和xml一样的名字（扩展名仍旧是exe不变）tutorial-service.exe
 
 ## 安装service和卸载service
 
