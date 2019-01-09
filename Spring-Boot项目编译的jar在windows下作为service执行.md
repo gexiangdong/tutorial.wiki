@@ -1,6 +1,6 @@
 可以使用Windows service wrapper来把任何命令行执行的程序做成windows service.
 
-Windows Service Wrapper简称WinSW，可以在(https://github.com/kohsuke/winsw/releases)[https://github.com/kohsuke/winsw/releases)下载到
+Windows Service Wrapper简称WinSW，可以在[https://github.com/kohsuke/winsw/releases](https://github.com/kohsuke/winsw/releases) 下载到
 
 ## 编写一个配置文件
 
