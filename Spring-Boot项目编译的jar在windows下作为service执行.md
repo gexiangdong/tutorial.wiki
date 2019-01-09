@@ -8,7 +8,7 @@ Windows Service Wrapper简称WinSW，可以在(https://github.com/kohsuke/winsw/
 
 ```xml
 <configuration>
-  <id>tutorial-service/id>
+  <id>tutorial-service</id>
   <name>Tutorial Service</name>
   <description></description>
   <executable>java</executable>
