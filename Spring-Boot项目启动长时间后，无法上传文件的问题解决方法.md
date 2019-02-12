@@ -2,6 +2,9 @@ Spring boot项目启动过一段较长时间后，在使用上传文件相关功
 
 Could not parse multipart servlet request; nested exception is java.io.IOException: The temporary upload location [/tmp/tomcat.7313397276953595407.8090/work/Tomcat/localhost/ROOT] is not valid。
 
+Could not parse multipart servlet request; nested exception is java.io.IOException: The temporary upload location [C:\Users\Administrator\AppData\Local\Temp\tomcat.7174298170552445669.8002\work\Tomcat\localhost\server] is not valid
+
+
 这是由于tomcat默认使用的临时目录是在系统临时目录下创建的，而系统临时目录被系统清理了，删除了tomcat的临时目录。
 
 知道原因后解决办法也就有了，把tomcat的临时目录设置到一个固定的不会被清理的目录下
