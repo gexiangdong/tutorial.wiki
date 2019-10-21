@@ -34,7 +34,7 @@ myapp:
 ```Java
 @Service
 public class XxxxService{
-    @Value("xxx.yyy")
+    @Value("${xxx.yyy: defaultValueHere}")
     private String xxxYyy;
 }
 ```
