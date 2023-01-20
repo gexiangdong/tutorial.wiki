@@ -12,6 +12,21 @@ location / {
 
 ## 配置spring boot中内嵌的tomcat，使用header中的IP
 修改application.yml
+
+spring boot 2～2.3
+
+```
+server:
+  use-forward-headers: true
+  tomcat:
+    remote-ip:
+      remote-ip-header: X-Real-IP
+      protocol-header: X-Forwarded-Proto
+```
+
+
+2.3及以后版本
+
 ```
 server:
   use-forward-headers: true
