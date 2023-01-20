@@ -18,7 +18,7 @@ spring boot 2.3 及以后
 ```
 server:
   tomcat:
-    remote-ip:
+    remoteip:
       remote-ip-header: X-Real-IP
       protocol-header: X-Forwarded-Proto
 ```
@@ -34,3 +34,6 @@ server:
 ```
 
 之后在程序中获取的IP就是真实的IP地址了。
+
+
+配置文件参考文档 https://docs.spring.io/spring-boot/docs/2.7.0/reference/html/application-properties.html#application-properties.server.server.tomcat.remoteip.remote-ip-header
