@@ -17,7 +17,6 @@ spring boot 2.3 及以后
 
 ```
 server:
-  use-forward-headers: true
   tomcat:
     remote-ip:
       remote-ip-header: X-Real-IP
@@ -29,7 +28,6 @@ server:
 
 ```
 server:
-  use-forward-headers: true
   tomcat:
     remote-ip-header: X-Real-IP
     protocol-header: X-Forwarded-Proto
