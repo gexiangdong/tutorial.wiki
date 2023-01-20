@@ -13,7 +13,7 @@ location / {
 ## 配置spring boot中内嵌的tomcat，使用header中的IP
 修改application.yml
 
-spring boot 2～2.3
+spring boot 2.3 及以后
 
 ```
 server:
@@ -25,7 +25,7 @@ server:
 ```
 
 
-2.3及以后版本
+2.3之前版本
 
 ```
 server:
