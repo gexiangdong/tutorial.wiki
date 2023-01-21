@@ -17,6 +17,7 @@ spring boot 2.3 及以后
 
 ```
 server:
+  forward-headers-strategy: NATIVE
   tomcat:
     remoteip:
       remote-ip-header: X-Real-IP
